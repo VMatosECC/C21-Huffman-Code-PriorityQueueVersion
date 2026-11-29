@@ -2,6 +2,7 @@
 #include <queue>
 #include <vector>
 #include <string>
+#include <cctype>
 #include <iomanip>
 #include <iostream>
 using namespace std;
@@ -111,7 +112,8 @@ int main()
 	// vector<> contains {frequency,symbol} pairs
 	// vector<pair<int, string>> v{ { 4, "I" },{ 1, "M" },{ 4, "S" },{ 2, "P" }, };
 
-	string text = "MISSISSIPPI";
+	//string text = "MISSISSIPPI";
+	string text = "ABRACADABRA";
 	vector<pair<int, string>> v = countFrequencies(text);
 	cout << "Plain text [" << text << "]\n\n";
 

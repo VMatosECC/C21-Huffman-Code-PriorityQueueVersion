@@ -12,7 +12,7 @@ struct Node
 	int	    frequency	= 0;		// relative weight
 	string  symbol		= "";		// symbol to be encoded
 	string  bitCode		= "";		// will store node's binary code
-	bool	isleft		= true;		// T if node is left child
+	bool	isleft		= true;		// true when node is left child
 	Node*	leftChild	= nullptr;	// pointer to left child
 	Node*	rightChild	= nullptr;	// pointer to right child
 	Node*	parent		= nullptr;	// pointer to the parent node
@@ -111,8 +111,9 @@ int main()
 	// vector<> contains {frequency,symbol} pairs
 	// vector<pair<int, string>> v{ { 4, "I" },{ 1, "M" },{ 4, "S" },{ 2, "P" }, };
 
-	string text = "Mississippi";
+	string text = "MISSISSIPPI";
 	vector<pair<int, string>> v = countFrequencies(text);
+	cout << "Plain text [" << text << "]\n\n";
 
 	// A priority_queue is a true min-heap here (see CompareFrequency).
 	// Template arguments: element type, underlying container, comparator.
@@ -147,7 +148,7 @@ int main()
 	}
 	// The single node left in the heap is the root of the Huffman tree
 	Node* root = pq.top();
-	cout << " ROOT \n" << *root << endl;
+	cout << "\nROOT \n" << *root << endl;
 	cout << "\n\n Huffman Code \n";
 	preorderLabeling(root);
 
